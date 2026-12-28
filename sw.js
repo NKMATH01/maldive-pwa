@@ -1,7 +1,7 @@
 'use strict';
 const scope = self.registration.scope;
 const prefix = 'maldive-shell:' + scope + ':';
-const version = prefix + '0e393cfa4ecabc19';
+const version = prefix + '980309f237e38a5a';
 const assets = ['./style.css','./app.js','./commands.js','./manifest.webmanifest','./icons/app-192.png','./icons/app-512.png'];
 const entry = new URL('./',scope).href;
 const index = new URL('./index.html',scope).href;

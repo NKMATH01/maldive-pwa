@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f8f8">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://ko.wikipedia.org https://ko.wiktionary.org https://api.open-meteo.com https://geocoding-api.open-meteo.com; img-src 'self' data:; script-src 'self'; style-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <title>말다이브 · 한마디로 이어서 검색</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/app-192.png">
@@ -60,14 +60,14 @@
       <span class="orb"><svg aria-hidden="true"><use href="#mic"/></svg><span class="stop"></span></span>
       <span id="talkLabel">눌러서 말하기</span>
     </button>
-    <p id="hint" aria-live="polite">한마디로 여러 곳을 검색해 보세요</p>
+    <p id="hint" aria-live="polite">한 번 말하면 조회부터 메모까지 이어서 해요</p>
     <form id="command">
       <textarea id="input" maxlength="500" rows="1" enterkeyhint="go" placeholder="또는 여기에 직접 입력하세요" aria-label="하고 싶은 일"></textarea>
       <button type="submit" id="run" aria-label="명령 실행"><svg aria-hidden="true"><use href="#up"/></svg></button>
     </form>
   </div>
-  <label class="setting"><input id="instant" type="checkbox" role="switch"><span class="toggle"></span>말하면 첫 검색 바로 열기</label>
-  <p id="speechNotice">음성은 브라우저의 음성 인식 서버로 전송될 수 있어요.</p>
+  <label class="setting"><input id="instant" type="checkbox" role="switch" checked><span class="toggle"></span>말하면 바로 실행하고 이어서 진행</label>
+  <p id="speechNotice">음성은 브라우저의 인식 서버로, 검색어는 해당 서비스로 전송될 수 있어요.</p>
 </section>
 <div class="details">
 <p id="error" role="alert" hidden></p>
@@ -82,7 +82,8 @@
 <section id="examples" aria-labelledby="examplesTitle">
   <div class="row"><h2 id="examplesTitle">이렇게 말해 보세요</h2><span>누르면 입력돼요</span></div>
   <div class="panel examples">
-    <button><span class="badge naver">N</span><span><small>두 곳에서 검색</small><b>네이버랑 유튜브에서 제주 여행 검색해 줘</b></span><svg><use href="#right"/></svg></button>
+    <button><span class="badge weather">☀</span><span><small>자동 조회 · 결과를 메모에 입력</small><b>서울 날씨 알려주고 위키백과에서 한강 찾아서 전체 결과 메모해 줘</b></span><svg><use href="#right"/></svg></button>
+    <button><span class="badge naver">N</span><span><small>돌아오면 다음 검색 자동 실행</small><b>네이버랑 유튜브에서 제주 여행 검색해 줘</b></span><svg><use href="#right"/></svg></button>
     <button><span class="badge map"><svg><use href="#pin"/></svg></span><span><small>장소 찾기</small><b>네이버 지도에서 성수동 카페 찾아 줘</b></span><svg><use href="#right"/></svg></button>
     <button><span class="badge share"><svg><use href="#share"/></svg></span><span><small>카톡 공유 준비</small><b>네이버에서 한강 공원 검색하고 카톡으로 결과 공유해 줘</b></span><svg><use href="#right"/></svg></button>
     <button><span class="badge calc"><svg><use href="#calculator"/></svg></span><span><small>바로 계산</small><b>12500 곱하기 3 계산해 줘</b></span><svg><use href="#right"/></svg></button>
@@ -90,7 +91,7 @@
 </section>
 </div>
 </main>
-<footer><svg aria-hidden="true"><use href="#guard"/></svg>다른 앱의 화면은 읽지 않아요. 공유는 직접 확인해요.</footer>
+<footer><svg aria-hidden="true"><use href="#guard"/></svg>외부 앱에서 돌아오면 이어서 진행해요. 전송은 직접 해요.</footer>
 </div>
 <dialog id="dialog" aria-labelledby="heading">
   <div class="row"><h2 id="heading"></h2><button class="icon" id="dismiss" aria-label="안내 닫기"><svg><use href="#close"/></svg></button></div>
