@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "말다이브",
+  "short_name": "말다이브",
+  "description": "한 문장으로 이어서 검색하고, 계산하고, 공유할 문구를 준비해요.",
+  "lang": "ko-KR",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f8f8",
+  "theme_color": "#f6f8f8",
+  "icons": [
+    {"src":"./icons/app-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"./icons/app-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"./icons/app-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}
